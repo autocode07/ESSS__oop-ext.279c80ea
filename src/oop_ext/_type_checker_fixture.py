@@ -56,10 +56,9 @@ class _Result:
         return self.output[2]
 
     @property
-    def report_lines(self) -> List[str]:
-        lines = [x.strip() for x in self.normal_report.split("\n") if x.strip()]
-        # Drop last line (summary).
-        return lines[:-1]
+    def report_lines(self) ->List[str]:
+        """TODO: Implement this function"""
+        pass
 
 
 @attr.s(auto_attribs=True)

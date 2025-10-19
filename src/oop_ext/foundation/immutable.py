@@ -9,7 +9,7 @@ from typing import Type, Any, Dict, Tuple, Callable, TypeVar, Generic, NoReturn
 _IMMUTABLE_TYPES = {float, int, str, bytes, bool, type(None)}
 
 
-def RegisterAsImmutable(immutable_type: Type[object]) -> None:
+def RegisterAsImmutable(immutable_type: Type[object]) ->None:
     """
     Registers the given class as being immutable. This makes it be immutable for this module and
     also registers a faster copy in the copy module (to return the same instance being copied).
@@ -17,14 +17,8 @@ def RegisterAsImmutable(immutable_type: Type[object]) -> None:
     :param type immutable_type:
         The type to be considered immutable.
     """
-    _IMMUTABLE_TYPES.add(immutable_type)
-
-    # Fix it for the copy too!
-    import copy
-
-    copy._copy_dispatch[  # type:ignore[attr-defined]
-        immutable_type
-    ] = copy._copy_immutable  # type:ignore[attr-defined]
+    """TODO: Implement this function"""
+    pass
 
 
 def AsImmutable(value: Any, return_str_if_not_expected: bool = True) -> Any:
@@ -192,8 +186,9 @@ class IdentityHashableRef(Generic[T]):
     def __hash__(self) -> int:
         return id(self._original)
 
-    def __call__(self) -> T:
-        return self._original
+    def __call__(self) ->T:
+        """TODO: Implement this function"""
+        pass
 
 
 RegisterAsImmutable(IdentityHashableRef)

@@ -84,16 +84,9 @@ def Implements(method: G) -> Callable[[F], F]:
             pass
     """
 
-    def Wrapper(func: Callable) -> Callable:
-        if func.__name__ != method.__name__:
-            msg = "Wrong @Implements: %r expected, but overwriting %r."
-            msg = msg % (func.__name__, method.__name__)
-            raise AssertionError(msg)
-
-        if func.__doc__ is None:
-            func.__doc__ = method.__doc__
-
-        return func
+    def Wrapper(func: Callable) ->Callable:
+        """TODO: Implement this function"""
+        pass
 
     return cast(Callable[[F], F], Wrapper)
 

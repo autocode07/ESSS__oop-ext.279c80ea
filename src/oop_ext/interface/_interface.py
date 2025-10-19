@@ -101,13 +101,10 @@ class BadImplementationError(InterfaceError):
 
 
 class InterfaceImplementationMetaClass(type):
-    def __new__(cls, name: str, bases: Tuple, dct: Dict) -> Any:
-        C = type.__new__(cls, name, bases, dct)
-        if IsDevelopment():  # Only doing check in dev mode.
-            for I in dct.get("__implements__", []):
-                # Will do full checking this first time, and also cache the results
-                AssertImplements(C, I)
-        return C
+
+    def __new__(cls, name: str, bases: Tuple, dct: Dict) ->Any:
+        """TODO: Implement this function"""
+        pass
 
 
 T = TypeVar("T")
@@ -180,7 +177,7 @@ class InterfaceImplementorStub(Generic[T]):
 _SENTINEL = object()
 
 
-class Interface(TypeCheckingSupport):
+class Interface():
     """Base class for interfaces.
 
     A interface describes a behavior that some objects must implement.

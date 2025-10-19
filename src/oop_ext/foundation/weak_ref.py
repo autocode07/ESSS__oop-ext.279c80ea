@@ -254,8 +254,9 @@ class WeakSet(Generic[T]):
     def __init__(self) -> None:
         self.data: Set[SomeWeakRef] = set()
 
-    def add(self, item: T) -> None:
-        self.data.add(GetWeakRef(item))
+    def add(self, item: T) ->None:
+        """TODO: Implement this function"""
+        pass
 
     def clear(self) -> None:
         self.data.clear()

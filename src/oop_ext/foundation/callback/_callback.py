@@ -441,11 +441,12 @@ class Callback:
             # exception, just do nothing
             pass
 
-    def UnregisterAll(self) -> None:
+    def UnregisterAll(self) ->None:
         """
         Unregisters all functions
         """
-        self._callbacks.clear()
+        """TODO: Implement this function"""
+        pass
 
     def __len__(self) -> int:
         return len(self._callbacks)

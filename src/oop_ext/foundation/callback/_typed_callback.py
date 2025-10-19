@@ -94,12 +94,11 @@ class Callback2(Callback, Generic[T1, T2]):
         def __call__(self, v1: T1, v2: T2) -> None:  # type:ignore[override]
             ...
 
-        def Register(
-            self,
-            func: Callable[[T1, T2], None],
-            extra_args: Sequence[object] = Callback._EXTRA_ARGS_CONSTANT,
-        ) -> "_UnregisterContext":
+        def Register(self, func: Callable[[T1, T2], None], extra_args: Sequence[
+            object]=Callback._EXTRA_ARGS_CONSTANT) ->'_UnregisterContext':
             ...
+            """TODO: Implement this function"""
+            pass
 
         def Unregister(
             self,
@@ -168,12 +167,11 @@ class Callback4(Callback, Generic[T1, T2, T3, T4]):
         ) -> None:
             ...
 
-        def Contains(
-            self,
-            func: Callable[[T1, T2, T3, T4], None],
-            extra_args: Sequence[object] = Callback._EXTRA_ARGS_CONSTANT,
-        ) -> bool:
+        def Contains(self, func: Callable[[T1, T2, T3, T4], None], extra_args:
+            Sequence[object]=Callback._EXTRA_ARGS_CONSTANT) ->bool:
             ...
+            """TODO: Implement this function"""
+            pass
 
 
 class Callback5(Callback, Generic[T1, T2, T3, T4, T5]):
@@ -205,3 +203,4 @@ class Callback5(Callback, Generic[T1, T2, T3, T4, T5]):
             extra_args: Sequence[object] = Callback._EXTRA_ARGS_CONSTANT,
         ) -> bool:
             ...
+
