@@ -101,13 +101,26 @@ class BadImplementationError(InterfaceError):
 
 
 class InterfaceImplementationMetaClass(type):
-    def __new__(cls, name: str, bases: Tuple, dct: Dict) -> Any:
-        C = type.__new__(cls, name, bases, dct)
-        if IsDevelopment():  # Only doing check in dev mode.
-            for I in dct.get("__implements__", []):
-                # Will do full checking this first time, and also cache the results
-                AssertImplements(C, I)
-        return C
+
+    def __new__(cls, name: str, bases: Tuple, dct: Dict) ->Any:
+        """TODO: Implement this function"""
+        # Create the class normally
+        new_class = super().__new__(cls, name, bases, dct)
+        
+        # Check if this class declares any interfaces
+        implements = getattr(new_class, "__implements__", None)
+        
+        # If the class declares interfaces and we're in development mode, validate them
+        if implements and IsDevelopment():
+            for interface in implements:
+                try:
+                    # Validate that the class actually implements the declared interface
+                    AssertImplements(new_class, interface, requires_declaration=False)
+                except BadImplementationError:
+                    # Re-raise with class creation context
+                    raise
+        
+        return new_class
 
 
 T = TypeVar("T")
