@@ -9,7 +9,6 @@ def ExceptionToUnicode(exception: Exception) -> str:
     since the original exception message is added into the new exception while Python 3 keeps the original exception
     as a separated attribute
     """
-    messages = []
     exc: Optional[BaseException] = exception
     while exc:
         messages.append(str(exc))
