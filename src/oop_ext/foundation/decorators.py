@@ -84,9 +84,10 @@ def Implements(method: G) -> Callable[[F], F]:
             pass
     """
 
-    def Wrapper(func: Callable) -> Callable:
+    def Wrapper(func: Callable) ->Callable:
+        """TODO: Implement this function"""
         if func.__name__ != method.__name__:
-            msg = "Wrong @Implements: %r expected, but overwriting %r."
+            msg = "Wrong @Implements: %r expected, but implementing %r."
             msg = msg % (func.__name__, method.__name__)
             raise AssertionError(msg)
 
